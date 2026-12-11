@@ -1,6 +1,9 @@
 # 第一阶段：构建静态发布版
 FROM node:22-alpine AS build
 WORKDIR /app
+# 镜像只负责构建与托管静态产物；Playwright 仅用于仓库内验收脚本，
+# 无需在构建镜像中下载浏览器（验收在装有 Chromium 的环境执行）。
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json package-lock.json* ./
 RUN npm ci --registry=https://registry.npmmirror.com || npm install --registry=https://registry.npmmirror.com
 COPY . .

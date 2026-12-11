@@ -9,6 +9,7 @@ import {
 } from './data/labels';
 import { byteLength, filterMarkup } from './core/sanitizer';
 import { renderStaffView } from './core/staffView';
+import TableDesk from './components/TableDesk';
 import {
   clearState,
   loadState,
@@ -59,6 +60,11 @@ export default function App() {
   const [state, setState] = useState<DeskState>(loadState);
   const [labelId, setLabelId] = useState(LABELS[0].id);
   const [revisionId, setRevisionId] = useState(LABELS[0].revisions[0].id);
+  // 发布台双页签：文字展签审定（默认，兼容既有验收）与安全表格。
+  // 支持 /#tables 冷开直达表格页签（表格工作区始终挂载，计量出口随时可用）。
+  const [tab, setTab] = useState<'text' | 'tables'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#tables' ? 'tables' : 'text',
+  );
 
   const sourcePreRef = useRef<HTMLPreElement>(null);
   const staffRef = useRef<HTMLDivElement>(null);
@@ -158,6 +164,15 @@ export default function App() {
     if (!next) return;
     setLabelId(next.id);
     setRevisionId(next.revisions[0].id);
+  }
+
+  function switchTab(next: 'text' | 'tables') {
+    setTab(next);
+    try {
+      window.history.replaceState(null, '', next === 'tables' ? '#tables' : '#desk');
+    } catch {
+      // 某些沙箱环境禁止改写 history，忽略即可
+    }
   }
 
   function selectRevision(nextRevId: string) {
@@ -294,6 +309,27 @@ export default function App() {
     <main className="desk">
       <header>
         <h1>图书馆展签安全发布台</h1>
+        <nav className="tab-bar" aria-label="功能页签">
+          <button
+            id="tab-text"
+            type="button"
+            className={tab === 'text' ? 'tab-btn active' : 'tab-btn'}
+            onClick={() => switchTab('text')}
+          >
+            文字展签审定
+          </button>
+          <button
+            id="tab-tables"
+            type="button"
+            className={tab === 'tables' ? 'tab-btn active' : 'tab-btn'}
+            onClick={() => switchTab('tables')}
+          >
+            安全表格（时间地点表）
+          </button>
+        </nav>
+      </header>
+
+      <div id="text-tab-panel" className={tab === 'text' ? 'tab-panel' : 'tab-panel tab-hidden'}>
         <div className="toolbar">
           <label>
             展签
@@ -328,9 +364,8 @@ export default function App() {
           </button>
           <button id="reset" type="button" onClick={resetAll}>重置</button>
         </div>
-      </header>
 
-      <section className="panels">
+        <section className="panels">
         <article className="panel">
           <h2>原始来稿（馆员视图，内部备注高亮）</h2>
           <div id="staff-view" ref={staffRef} className="staff-view" />
@@ -374,6 +409,11 @@ export default function App() {
           <li>累计过筛字节：<b>{state.processedBytes}</b></li>
         </ul>
       </section>
+      </div>
+
+      <div id="table-tab-panel" className={tab === 'tables' ? 'tab-panel' : 'tab-panel tab-hidden'}>
+        <TableDesk />
+      </div>
     </main>
   );
 }

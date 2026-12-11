@@ -197,3 +197,415 @@ details summary {
   color: #556055;
   margin-top: 6px;
 }
+
+/* ---------------- 双页签 ---------------- */
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 12px;
+}
+
+.tab-btn {
+  font-size: 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tab-hidden {
+  display: none !important;
+}
+
+.table-desk-mount {
+  min-width: 0;
+}
+
+/* ---------------- 安全表格工作台 ---------------- */
+
+.tw {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tw-head h2 {
+  margin-bottom: 8px;
+}
+
+.tw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tw-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.tw-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tw-primary:hover {
+  filter: brightness(1.06);
+}
+
+.tw-status {
+  font-size: 12px;
+  color: #556055;
+  margin: 8px 0 0;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+.tw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .tw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tw-panel h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.tw-subhead {
+  font-size: 13px;
+  margin: 12px 0 6px;
+  color: #3a463a;
+}
+
+.tw-badge {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 0 8px;
+}
+
+.tw-hint {
+  font-size: 12.5px;
+  color: #556055;
+  margin: 0 0 8px;
+}
+
+/* 表格本体（原稿/安全/公众/摘页预览共用） */
+.tw table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  background: #fff;
+}
+
+.tw caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 2px 0 6px;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.tw th,
+.tw td {
+  border: 1px solid #a3b2a3;
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.tw th {
+  background: #eef4ef;
+}
+
+.tw-raw,
+.tw-result,
+.tw-public,
+.tw-excerpt-preview {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fbfcf8;
+  min-height: 48px;
+  overflow-x: auto;
+}
+
+.raw-table tr.raw-internal-row td,
+.raw-table tr.raw-internal-row th {
+  background: var(--staff-bg);
+  outline: 1px dashed var(--staff-line);
+  outline-offset: -1px;
+}
+
+.raw-table tr.raw-internal-row td::before {
+  content: '内部行 · ';
+  color: var(--staff-line);
+  font-size: 11px;
+}
+
+.no-public-rows {
+  margin: 0;
+  padding: 18px 10px;
+  text-align: center;
+  color: var(--staff-line);
+  font-weight: 700;
+  border: 1px dashed var(--staff-line);
+  border-radius: 6px;
+  background: var(--staff-bg);
+}
+
+.tw-receipt {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #445044;
+  background: #eef1ea;
+  border-radius: 6px;
+  padding: 6px 8px;
+  max-height: 120px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tw-source-details summary {
+  margin-top: 8px;
+}
+
+#table-source {
+  max-height: 200px;
+  font-size: 11.5px;
+}
+
+/* 签本列表 */
+.tw-sign-list,
+.tw-excerpt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sign-card,
+.excerpt-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #fbfcf8;
+  font-size: 12.5px;
+}
+
+.sign-info,
+.excerpt-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.excerpt-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.excerpt-actions button,
+.sign-card button {
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+.tw-signed-view {
+  margin-top: 8px;
+}
+
+/* 片段选择 */
+.tw-segments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.seg-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #fbfcf8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.seg-single {
+  font-size: 12px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.seg-cell {
+  border: 1px solid #d4dccf;
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: #fff;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.seg-col-label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+.seg-col-value {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.seg-empty {
+  color: var(--neutral);
+  font-style: italic;
+}
+
+.seg-spanned::after {
+  content: '（跨行延续）';
+  font-size: 10.5px;
+  color: var(--neutral);
+}
+
+.tw-range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+  font-size: 13px;
+}
+
+.tw-header-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: #f6f8f3;
+}
+
+.tw-header-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tw-header-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #556055;
+}
+
+.tw-header-field input {
+  width: 150px;
+  padding: 4px 8px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.tw-excerpt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.tw-excerpt-preview {
+  margin-top: 6px;
+}
+
+.tw-excerpt-preview table {
+  max-width: 680px;
+}
+
+/* 计量与单元格日志 */
+.tw-metrics-list {
+  margin: 0 0 8px;
+  padding-left: 1.2rem;
+  font-size: 13px;
+}
+
+.tw-metrics-list li {
+  margin: 2px 0;
+}
+
+.tw-celllog-wrap {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.tw-celllog {
+  font-size: 11.5px;
+}
+
+.tw-celllog th,
+.tw-celllog td {
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+.tw-celllog td:nth-child(3) {
+  white-space: normal;
+  min-width: 120px;
+}
+
+.tw-log-drop {
+  color: var(--staff-line);
+  font-weight: 700;
+}
+
